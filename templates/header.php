@@ -32,7 +32,7 @@ session_start();
       </form>
 
       <div class="col-md-3 text-end">
-        <a href="login.php" type="button" class="btn btn-outline-primary me-2">Login</a>
+        <a href="login.php" class="btn btn-outline-primary me-2">Login</a>
         <a href="register.php" class="btn btn-primary">S'inscrire</a>
       </div>
     </header>
