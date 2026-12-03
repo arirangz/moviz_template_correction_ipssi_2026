@@ -4,9 +4,8 @@ require_once "templates/header.php";
 ?>
 
 <div class="container">
-    <?php if (isset($_GET["id"])) {
-        $id = $_GET["id"];
-        $movie = getMovieByIndex($id);
+    <?php if (isset($_GET["id"]) && $_GET["id"] !== "" && $movie = getMovieByIndex($_GET["id"])) {
+        
     ?>
         <h1><?=htmlspecialchars($movie["title"]) ?></h1>
         <p><?=htmlspecialchars($movie["summary"]) ?></p>

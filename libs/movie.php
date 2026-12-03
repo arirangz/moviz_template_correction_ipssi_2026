@@ -11,9 +11,14 @@ function getMovies():array
     return $movies;
 }
 
-function getMovieByIndex(int $index): array
+function getMovieByIndex(int $index): array|bool
 {
     $movies = getMovies();
 
-    return $movies[$index];
+    if (isset($movies[$index])) {
+        return $movies[$index];
+    } else {
+        return false;
+    }
+
 }
