@@ -5,19 +5,21 @@ session_start();
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="../assets/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/">
 </head>
+
 <body>
-<div class="container">
+  <div class="container">
     <header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
       <div class="col-md-3 mb-2 mb-md-0">
         <a href="/" class="d-inline-flex link-body-emphasis text-decoration-none">
-            <img src="assets/logo-moviz.png" alt="Logo Moviz" width="100">
+          <img src="assets/logo-moviz.png" alt="Logo Moviz" width="100">
         </a>
       </div>
 
@@ -28,12 +30,16 @@ session_start();
       </ul>
 
       <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
-          <input type="search" class="form-control" placeholder="Search..." aria-label="Search">
+        <input type="search" class="form-control" placeholder="Search..." aria-label="Search">
       </form>
 
       <div class="col-md-3 text-end">
-        <a href="login.php" class="btn btn-outline-primary me-2">Login</a>
-        <a href="register.php" class="btn btn-primary">S'inscrire</a>
-      </div>  
+        <?php if (isset($_SESSION["nickname"])): ?>
+          <a href="logout.php" class="btn btn-primary">Se déconnecter</a>
+        <?php else: ?>
+          <a href="login.php" class="btn btn-outline-primary me-2">Login</a>
+          <a href="register.php" class="btn btn-primary">S'inscrire</a>
+        <?php endif; ?>
+      </div>
     </header>
   </div>
