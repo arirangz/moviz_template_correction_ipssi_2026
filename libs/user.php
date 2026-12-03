@@ -9,8 +9,10 @@ function loginUser(PDO $pdo, string $email, string $password):bool
 
     $user = $query->fetch(PDO::FETCH_ASSOC);
 
-    // Si l'utilisateur existe
-    if ($user) {
+    // Si l'utilisateur existe et que le mot est bon
+    if ($user && password_verify($password, $user["password"])) {
+        session_regenerate_id(true);
+        $_SESSION["nickname"] = $user["nickname"];
         return true;
     } else {
         return false;
