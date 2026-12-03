@@ -28,8 +28,8 @@
       </form>
 
       <div class="col-md-3 text-end">
-        <button type="button" class="btn btn-outline-primary me-2">Login</button>
-        <button type="button" class="btn btn-primary">Sign-up</button>
+        <a href="login.php" type="button" class="btn btn-outline-primary me-2">Login</a>
+        <a type="register.php" class="btn btn-primary">S'inscrire</a>
       </div>
     </header>
   </div>
