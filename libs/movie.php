@@ -1,24 +1,20 @@
 <?php
 
-function getMovies():array
+function getMovies(PDO $pdo):array
 {
-    $movies = [
-        ["title" => "Inception", "release_date" => 2010, "summary" => "test"],
-        ["title" => "Matrix", "release_date" => 1999, "summary" => "test"],
-        ["title" => "Tenet", "release_date" => 2020, "summary" => "test"],
-    ];
+    $query = $pdo->prepare("SELECT * FROM movie");
+    $query->execute();
+    $movies = $query->fetchAll(PDO::FETCH_ASSOC);
 
     return $movies;
 }
 
-function getMovieByIndex(int $index): array|bool
+function getMovieById(PDO $pdo, int $id): array|bool
 {
-    $movies = getMovies();
+    $query = $pdo->prepare("SELECT * FROM movie WHERE id = :id");
+    $query->bindValue(":id", $id, PDO::PARAM_INT);
+    $query->execute();
+    $movie = $query->fetch(PDO::FETCH_ASSOC);
 
-    if (isset($movies[$index])) {
-        return $movies[$index];
-    } else {
-        return false;
-    }
-
+    return $movie;
 }

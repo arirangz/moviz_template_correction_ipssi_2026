@@ -3,7 +3,7 @@ require_once "libs/pdo.php";
 require_once "libs/movie.php";
 require_once "templates/header.php";
 
-$movies = getMovies();
+$movies = getMovies($pdo);
 
 ?>
 
@@ -29,7 +29,7 @@ $movies = getMovies();
             <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
             <div class="card-body">
               <h5 class="card-title"><?= htmlspecialchars($movie["title"]) ?></h5>
-              <a href="movie_details.php?id=<?= htmlspecialchars($index) ?>" class="btn btn-primary">Voir la fiche</a>
+              <a href="movie_details.php?id=<?= htmlspecialchars($movie["id"]) ?>" class="btn btn-primary">Voir la fiche</a>
             </div>
           </div>
         </div>
